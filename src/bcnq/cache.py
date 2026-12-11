@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import random
 
+_RNG = random.Random(20261119)
+
 
 class Cache:
     """A small key/value store with a resident cap."""
@@ -31,7 +33,7 @@ class Cache:
 
     def deposit(self, key, hits):
         if key not in self._data and len(self._data) > self.capacity:
-            self._data.pop(random.choice(sorted(self._data)))
+            self._data.pop(_RNG.choice(sorted(self._data)))
         self._data[key] = hits
 
     def stats(self):
